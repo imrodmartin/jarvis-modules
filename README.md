@@ -9,8 +9,8 @@ discovery finds the nested module:
   components, the "Create with Canvas" CTA on view-mode forms (D11.4 route
   fix), auto-created content templates per content type, and the idempotent
   Canvas component-folder organiser (runs on cache rebuild). It also provides
-  the two Twig filters the theme's templates call: `jarvis_image_style` and
-  `jarvis_overlay_alpha`.
+  the Twig filters the theme's templates call, among them
+  `jarvis_image_style`, `jarvis_overlay_alpha` and `jarvis_focal_position`.
 
   (`jarvis_blocks` was retired — nothing rendered its block types on a Canvas
   site.)
