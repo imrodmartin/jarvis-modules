@@ -6,5 +6,8 @@
     "homepage": "https://github.com/imrodmartin/jarvis-bootstrap-recipe",
     "require": {
         "php": ">=8.3"
+    },
+    "conflict": {
+        "drupal/canvas_field_component": "<1.0.3"
     }
 }
