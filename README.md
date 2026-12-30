@@ -23,22 +23,14 @@ It also arrives with
 [imrodmartin/jarvis-recipe](https://github.com/imrodmartin/jarvis-recipe),
 which sets up the whole site.
 
-## Interim fix: canvas_field_component on Canvas 1.13+
+## Canvas Field Component must be 1.0.3 or newer
 
-`JarvisCanvasHooks::configSchemaInfoAlter()` works around a
-`canvas_field_component` 1.0.2 bug: on Canvas 1.13+ it appends `field_display`
-beside the `source` Choice constraint's `choices` key instead of inside it, and
-every `canvas.component.*` entity then fails validation with *"Cannot use
-positional argument after named argument during unpacking"* (recipe apply,
-config import, the Canvas cron health check). The hook runs after
-`canvas_field_component` and moves the value inside `choices`. It is a no-op on
-Canvas 1.12 and older, and once upstream is fixed.
+Releases up to 2.5.0 carried a workaround for a `canvas_field_component` 1.0.2
+bug that broke every `canvas.component.*` entity on Canvas 1.13+ (*"Cannot use
+positional argument after named argument during unpacking"*). Version 1.0.3 has
+the fix, so the workaround is gone.
 
-**On every upgrade, check whether it can be removed.** Reported upstream by
-Andrii in the
-[canvas_field_component issue queue](https://git.drupalcode.org/project/canvas_field_component/-/issues).
-When a `canvas_field_component` release contains the fix (its
-`src/Hook/ConfigSchemaHooks.php` handles `choices`), delete the method and its
-`ReorderHook` / `OrderAfter` imports. The full check is in the upgrade runbook,
-`docs/upgrade-jarvis.html` in
-[jarvis-bootstrap-recipe](https://github.com/imrodmartin/jarvis-bootstrap-recipe).
+Composer refuses to install this package next to an older
+`canvas_field_component`. **On a site where these files are copied in by hand,
+nothing checks that:** update `canvas_field_component` to 1.0.3 first (it needs
+Canvas 1.13+), or stay on 2.5.0.
